@@ -301,7 +301,9 @@ use rafalmasiarek\RealIpResolver\IPLists\Cloudflare;
 
 *class* — `rafalmasiarek\RealIpResolver\IPLists\Cloudflare` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/IPLists/Cloudflare.php#L18)
 
-Provides Cloudflare edge server IP ranges for use as trusted proxy sources. Ranges are read from a local cache file and can be refreshed from Cloudflare's official IP list endpoints. An import() method allows overriding the list in-memory, which is useful in tests. setFile() allows relocating the cache file, which is useful for applications where the package install directory does not persist across deploys.
+Provides Cloudflare edge server IP ranges for use as trusted proxy sources.
+
+Ranges are read from a local cache file and can be refreshed from Cloudflare's official IP list endpoints. An import() method allows overriding the list in-memory, which is useful in tests. setFile() allows relocating the cache file, which is useful for applications where the package install directory does not persist across deploys.
 
 implements [`IpListInterface`](#iplistinterface)
 
@@ -328,7 +330,9 @@ implements [`IpListInterface`](#iplistinterface)
 public static function get(?string $path): array
 ```
 
-Return the list of Cloudflare CIDR ranges from the local cache file. When $path is given, it is read instead of the configured file and the in-memory cache is bypassed entirely — the cache only ever holds the default file's content, so a per-call path would otherwise return another call's cached result.
+Return the list of Cloudflare CIDR ranges from the local cache file.
+
+When $path is given, it is read instead of the configured file and the in-memory cache is bypassed entirely — the cache only ever holds the default file's content, so a per-call path would otherwise return another call's cached result.
 
 | Param | Type | Description |
 |---|---|---|
@@ -349,7 +353,9 @@ Return the list of Cloudflare CIDR ranges from the local cache file. When $path 
 public static function updateList(?string $path): bool
 ```
 
-Download fresh Cloudflare IP ranges from official endpoints and overwrite the local cache file. The file is left untouched when the downloaded list is identical to what is already on disk, so its mtime only changes on an actual update. When $path is given, it is written instead of the configured file; the in-memory cache — which only ever reflects the default file — is reset only when writing to that default.
+Download fresh Cloudflare IP ranges from official endpoints and overwrite the local cache file.
+
+The file is left untouched when the downloaded list is identical to what is already on disk, so its mtime only changes on an actual update. When $path is given, it is written instead of the configured file; the in-memory cache — which only ever reflects the default file — is reset only when writing to that default.
 
 | Param | Type | Description |
 |---|---|---|
@@ -374,7 +380,9 @@ Download fresh Cloudflare IP ranges from official endpoints and overwrite the lo
 public static function import(array $ips): void
 ```
 
-Override the IP list in-memory, bypassing the local cache file. Intended for use in tests to avoid filesystem access.
+Override the IP list in-memory, bypassing the local cache file.
+
+Intended for use in tests to avoid filesystem access.
 
 | Param | Type | Description |
 |---|---|---|
@@ -393,7 +401,9 @@ Override the IP list in-memory, bypassing the local cache file. Intended for use
 public static function setFile(string $path): void
 ```
 
-Relocate the local cache file used by get() and updateList(). Useful when the package install directory does not persist across deploys (e.g. a `composer install` that rebuilds vendor/ on every release), so the cache should live under an application-managed, persistent storage path instead.
+Relocate the local cache file used by get() and updateList().
+
+Useful when the package install directory does not persist across deploys (e.g. a `composer install` that rebuilds vendor/ on every release), so the cache should live under an application-managed, persistent storage path instead.
 
 | Param | Type | Description |
 |---|---|---|
@@ -405,7 +415,9 @@ Relocate the local cache file used by get() and updateList(). Useful when the pa
 
 *interface* — `rafalmasiarek\RealIpResolver\IPLists\IpListInterface` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/IPLists/IpListInterface.php#L14)
 
-Contract for IP address list providers used as trusted proxy sources. Implementations may return plain IP addresses or CIDR notation ranges.
+Contract for IP address list providers used as trusted proxy sources.
+
+Implementations may return plain IP addresses or CIDR notation ranges.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -432,7 +444,9 @@ Return the list of IP addresses or CIDR ranges.
 
 *class* — `rafalmasiarek\RealIpResolver\IPLists\Localhost` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/IPLists/Localhost.php#L15)
 
-Provides loopback addresses as trusted proxy sources. Useful when the application runs behind a local reverse proxy (e.g. Nginx on the same host).
+Provides loopback addresses as trusted proxy sources.
+
+Useful when the application runs behind a local reverse proxy (e.g. Nginx on the same host).
 
 implements [`IpListInterface`](#iplistinterface)
 
@@ -461,7 +475,9 @@ Return standard loopback addresses for IPv4 and IPv6.
 
 *class* — `rafalmasiarek\RealIpResolver\IPLists\Nginx` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/IPLists/Nginx.php#L15)
 
-Provides a configurable list of trusted Nginx reverse proxy IP addresses. Unlike Cloudflare, Nginx proxy IPs are deployment-specific and must be supplied via import() before use.
+Provides a configurable list of trusted Nginx reverse proxy IP addresses.
+
+Unlike Cloudflare, Nginx proxy IPs are deployment-specific and must be supplied via import() before use.
 
 implements [`IpListInterface`](#iplistinterface)
 
@@ -514,7 +530,9 @@ Set the list of trusted Nginx proxy IPs or CIDR ranges.
 
 *class* — `rafalmasiarek\RealIpResolver\Middleware\RealIpResolverMiddleware` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/Middleware/RealIpResolverMiddleware.php#L21)
 
-PSR-15 middleware that resolves the real client IP and injects it into the request attributes as 'real_ip'. Requires psr/http-server-middleware (listed as a suggested dependency).
+PSR-15 middleware that resolves the real client IP and injects it into the request attributes as 'real_ip'.
+
+Requires psr/http-server-middleware (listed as a suggested dependency).
 
 implements `MiddlewareInterface`
 
@@ -572,7 +590,9 @@ Resolve the real client IP and inject it into request attributes.
 
 *class* — `rafalmasiarek\RealIpResolver\TrustedProxy` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver/TrustedProxy.php#L15)
 
-Validates whether an IP address belongs to a trusted proxy range. Accepts exact IP addresses and CIDR notation for both IPv4 and IPv6 (e.g. 173.245.48.0/20, 2400:cb00::/32).
+Validates whether an IP address belongs to a trusted proxy range.
+
+Accepts exact IP addresses and CIDR notation for both IPv4 and IPv6 (e.g. 173.245.48.0/20, 2400:cb00::/32).
 
 implements [`TrustedProxyInterface`](#trustedproxyinterface)
 
@@ -614,7 +634,9 @@ public function __construct(array $trustedIps)
 public function isTrusted(string $ip): bool
 ```
 
-Check whether the given IP address is trusted. Supports both exact string matches and CIDR range matching.
+Check whether the given IP address is trusted.
+
+Supports both exact string matches and CIDR range matching.
 
 | Param | Type | Description |
 |---|---|---|
@@ -635,7 +657,9 @@ Check whether the given IP address is trusted. Supports both exact string matche
 private function ipInCidr(string $ip, string $cidr): bool
 ```
 
-Check whether an IP address falls within a CIDR block. Uses inet_pton() for binary byte-level comparison, which handles both IPv4 (4-byte) and IPv6 (16-byte) addresses uniformly.
+Check whether an IP address falls within a CIDR block.
+
+Uses inet_pton() for binary byte-level comparison, which handles both IPv4 (4-byte) and IPv6 (16-byte) addresses uniformly.
 
 | Param | Type | Description |
 |---|---|---|
@@ -681,7 +705,17 @@ Determine whether the given IP address belongs to a trusted proxy.
 
 *class* — `rafalmasiarek\RealIpResolver` · [source](https://github.com/rafalmasiarek/php-realIpResolver/blob/main/src/RealIpResolver.php#L35)
 
-Resolves the real client IP address, protected against header spoofing. When no trusted proxy is configured, or when REMOTE_ADDR is not a trusted proxy, all forwarding headers are ignored and REMOTE_ADDR is returned directly. When REMOTE_ADDR belongs to a trusted proxy, additional headers can be trusted via explicit opt-in. All forwarding headers are disabled by default and must be enabled individually: enableCloudflareHeader()    → CF-Connecting-IP enableRFC7239()             → Forwarded: for= (RFC 7239), right-to-left chain enableXRealIpHeader()       → X-Real-IP enableXForwardedForHeader() → X-Forwarded-For, right-to-left chain Headers are evaluated in priority order: 1. CF-Connecting-IP     (opt-in) 2. Forwarded: for=      (opt-in, right-to-left) 3. X-Real-IP            (opt-in) 4. X-Forwarded-For      (opt-in, right-to-left) Enabling a header is safe only when the trusted proxy is known to set or sanitize that header — the library cannot enforce this at the network level.
+Resolves the real client IP address, protected against header spoofing.
+
+When no trusted proxy is configured, or when REMOTE_ADDR is not a trusted proxy, all forwarding headers are ignored and REMOTE_ADDR is returned directly.
+
+When REMOTE_ADDR belongs to a trusted proxy, additional headers can be trusted via explicit opt-in. All forwarding headers are disabled by default and must be enabled individually:
+
+enableCloudflareHeader()    → CF-Connecting-IP enableRFC7239()             → Forwarded: for= (RFC 7239), right-to-left chain enableXRealIpHeader()       → X-Real-IP enableXForwardedForHeader() → X-Forwarded-For, right-to-left chain
+
+Headers are evaluated in priority order: 1. CF-Connecting-IP     (opt-in) 2. Forwarded: for=      (opt-in, right-to-left) 3. X-Real-IP            (opt-in) 4. X-Forwarded-For      (opt-in, right-to-left)
+
+Enabling a header is safe only when the trusted proxy is known to set or sanitize that header — the library cannot enforce this at the network level.
 
 **Depends on:** [`TrustedProxyInterface`](#trustedproxyinterface)
 
@@ -751,7 +785,9 @@ Disable filtering of private and reserved IP ranges.
 public function enableCloudflareHeader(): void
 ```
 
-Enable trusting the CF-Connecting-IP header set by Cloudflare. Safe only when the trusted proxy list consists exclusively of Cloudflare edge IPs, or when the infrastructure sanitizes this header for all non-Cloudflare requests.
+Enable trusting the CF-Connecting-IP header set by Cloudflare.
+
+Safe only when the trusted proxy list consists exclusively of Cloudflare edge IPs, or when the infrastructure sanitizes this header for all non-Cloudflare requests.
 
 </details>
 
@@ -766,7 +802,9 @@ Enable trusting the CF-Connecting-IP header set by Cloudflare. Safe only when th
 public function enableRFC7239(): void
 ```
 
-Enable parsing of the RFC 7239 Forwarded header. Safe only when the trusted proxy is known to set or sanitize this header.
+Enable parsing of the RFC 7239 Forwarded header.
+
+Safe only when the trusted proxy is known to set or sanitize this header.
 
 </details>
 
@@ -781,7 +819,9 @@ Enable parsing of the RFC 7239 Forwarded header. Safe only when the trusted prox
 public function enableXRealIpHeader(): void
 ```
 
-Enable trusting the X-Real-IP header. Safe only when the trusted proxy is known to set or sanitize this header.
+Enable trusting the X-Real-IP header.
+
+Safe only when the trusted proxy is known to set or sanitize this header.
 
 </details>
 
@@ -796,7 +836,9 @@ Enable trusting the X-Real-IP header. Safe only when the trusted proxy is known 
 public function enableXForwardedForHeader(): void
 ```
 
-Enable trusting the X-Forwarded-For header. Safe only when the trusted proxy appends the client IP to the existing chain and the infrastructure strips any client-supplied X-Forwarded-For values before they reach PHP.
+Enable trusting the X-Forwarded-For header.
+
+Safe only when the trusted proxy appends the client IP to the existing chain and the infrastructure strips any client-supplied X-Forwarded-For values before they reach PHP.
 
 </details>
 
@@ -811,7 +853,9 @@ Enable trusting the X-Forwarded-For header. Safe only when the trusted proxy app
 public function getIp(): string
 ```
 
-Return the real client IP address. Returns REMOTE_ADDR immediately when the direct peer is not a trusted proxy, preventing any header-based spoofing attack.
+Return the real client IP address.
+
+Returns REMOTE_ADDR immediately when the direct peer is not a trusted proxy, preventing any header-based spoofing attack.
 
 **Returns:** `string` — Resolved client IP address.
 
@@ -828,7 +872,9 @@ Return the real client IP address. Returns REMOTE_ADDR immediately when the dire
 private function parseRFC7239(string $header): ?string
 ```
 
-Parse an RFC 7239 Forwarded header and return the real client IP. Collects all for= node values in chain order, then traverses them right-to-left, skipping trusted proxy IPs — consistent with the X-Forwarded-For security model.
+Parse an RFC 7239 Forwarded header and return the real client IP.
+
+Collects all for= node values in chain order, then traverses them right-to-left, skipping trusted proxy IPs — consistent with the X-Forwarded-For security model.
 
 | Param | Type | Description |
 |---|---|---|
@@ -849,7 +895,11 @@ Parse an RFC 7239 Forwarded header and return the real client IP. Collects all f
 private function normalizeRFC7239Node(string $value): ?string
 ```
 
-Normalize an RFC 7239 node identifier to a plain IP address string. Handles the following node forms per RFC 7239 §6: 192.0.2.60              plain IPv4 192.0.2.60:47011        IPv4 with port [2001:db8::1]           IPv6 literal [2001:db8::1]:4711      IPv6 literal with port unknown / _token        returns null (not an IP) Ports are validated to be in range 1–65535 with no leading zeros.
+Normalize an RFC 7239 node identifier to a plain IP address string.
+
+Handles the following node forms per RFC 7239 §6: 192.0.2.60              plain IPv4 192.0.2.60:47011        IPv4 with port [2001:db8::1]           IPv6 literal [2001:db8::1]:4711      IPv6 literal with port unknown / _token        returns null (not an IP)
+
+Ports are validated to be in range 1–65535 with no leading zeros.
 
 | Param | Type | Description |
 |---|---|---|
@@ -870,7 +920,9 @@ Normalize an RFC 7239 node identifier to a plain IP address string. Handles the 
 private function isValidPort(string $port): bool
 ```
 
-Validate a port string per RFC 7239 / HTTP syntax. Rejects values outside 1–65535 and strings with leading zeros.
+Validate a port string per RFC 7239 / HTTP syntax.
+
+Rejects values outside 1–65535 and strings with leading zeros.
 
 | Param | Type | Description |
 |---|---|---|
